@@ -14,9 +14,15 @@ LINE = (
 def main():
     import os
 
+    # Gate: /output/entry.txt must be UTF-8 text of 1 to 199 characters,
+    # not only white space — validate before writing, then read back.
+    assert 1 <= len(LINE) <= 199, "line outside the 1-199 gate"
+    assert LINE.strip(), "line is only white space"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        assert f.read() == LINE, "read-back mismatch"
 
 
 if __name__ == "__main__":
